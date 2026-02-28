@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad JahanZaib — Digital Marketing Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #0F766E;
+    --teal-light: #14B8A6;
+    --teal-pale: #CCFBF1;
+    --dark: #0D1117;
+    --card: #161B22;
+    --border: #21262D;
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --accent: #F0FFF4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(13,17,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--teal-light);
+    letter-spacing: 0.1em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(15,118,110,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(20,184,166,0.06) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(15,118,110,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15,118,110,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 60% 40%, black 0%, transparent 70%);
+  }
+
+  .hero-content { position: relative; max-width: 700px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(15,118,110,0.15);
+    border: 1px solid rgba(15,118,110,0.4);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--teal-light);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--text);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, var(--teal-light), #34D399);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 540px;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--teal);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    border: 1px solid var(--teal);
+  }
+  .btn-primary:hover {
+    background: var(--teal-light);
+    border-color: var(--teal-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(15,118,110,0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--text);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover {
+    border-color: var(--teal);
+    color: var(--teal-light);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--teal-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 3rem;
+    line-height: 1.2;
+  }
+
+  /* METRICS */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .metric-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+  }
+
+  .metric-card:hover {
+    border-color: rgba(15,118,110,0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+
+  .metric-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--teal-light);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .metric-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  /* CASE STUDIES */
+  .case-studies { display: flex; flex-direction: column; gap: 2rem; }
+
+  .case-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    transition: all 0.3s;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .case-card:hover {
+    border-color: rgba(15,118,110,0.5);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    transform: translateX(4px);
+  }
+
+  .case-tag {
+    display: inline-flex;
+    background: rgba(15,118,110,0.12);
+    border: 1px solid rgba(15,118,110,0.3);
+    color: var(--teal-light);
+    font-size: 0.72rem;
+    font-family: 'DM Mono', monospace;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.06em;
+  }
+
+  .case-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--text);
+  }
+
+  .case-card p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .case-results {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .result-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .result-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--teal-light);
+  }
+
+  .result-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+
+  .case-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 0.25rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.2s;
+    font-size: 0.88rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .skill-pill:hover {
+    border-color: rgba(15,118,110,0.5);
+    background: rgba(15,118,110,0.06);
+    color: var(--teal-light);
+  }
+
+  .skill-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* EXPERIENCE TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5rem; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--teal), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem;
+    top: 0.4rem;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    border: 2px solid var(--dark);
+    box-shadow: 0 0 0 3px rgba(15,118,110,0.3);
+  }
+
+  .timeline-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--teal-light);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-role {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .timeline-bullets li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-size: 0.7rem;
+    top: 0.25rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 25%; right: 25%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--teal-light), transparent);
+  }
+
+  .contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .contact-section p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .case-card { grid-template-columns: 1fr; }
+    .contact-section { padding: 2.5rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">JahanZaib.mk</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Open to Remote — Worldwide</div>
+    <h1>Digital Marketer<br>Who <span>Grows</span> Things.</h1>
+    <p class="hero-sub">
+      I build brand audiences from zero. 100M+ organic views. 150K+ followers in 12 months.
+      4+ years turning content strategy and data into compounding results.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        See My Work
+      </a>
+      <a href="#contact" class="btn-secondary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+        Get in Touch
+      </a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- METRICS -->
+<section>
+  <div class="section-label">By the Numbers</div>
+  <div class="section-title">Results That Speak.</div>
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <div class="metric-num">100M+</div>
+      <div class="metric-label">Organic Views<br>on Meta</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">30M+</div>
+      <div class="metric-label">Organic Views<br>on TikTok</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">150K+</div>
+      <div class="metric-label">Followers Grown<br>in 12 Months</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">1M+</div>
+      <div class="metric-label">Website Visits<br>via SEO</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CASE STUDIES -->
+<section id="work">
+  <div class="section-label">Case Studies</div>
+  <div class="section-title">Selected Work.</div>
+
+  <div class="case-studies">
+
+    <div class="case-card">
+      <div>
+        <div class="case-tag">GOVERNMENT · SOCIAL GROWTH · CONTENT STRATEGY</div>
+        <h3>Health & Population Dept — Government of Punjab</h3>
+        <p>
+          Took a government department's digital presence from near-zero to a nationally recognised brand voice. 
+          Built a 360° annual content strategy across Meta, TikTok, and WhatsApp — from content ideation and 
+          short-form video direction to weekly analytics reports for senior government leadership.
+        </p>
+        <div class="case-results">
+          <div class="result-item">
+            <span class="result-num">100M+</span>
+            <span class="result-desc">Organic Meta Views</span>
+          </div>
+          <div class="result-item">
+            <span class="result-num">150K+</span>
+            <span class="result-desc">New Followers in 12mo</span>
+          </div>
+          <div class="result-item">
+            <span class="result-num">20×</span>
+            <span class="result-desc">Engagement Increase</span>
+          </div>
+          <div class="result-item">
+            <span class="result-num">3,600+</span>
+            <span class="result-desc">Days Watch Time</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-year">2024 – 2025</div>
+    </div>
+
+    <div class="case-card">
+      <div>
+        <div class="case-tag">REAL ESTATE · SEO · CONTENT</div>
+        <h3>Graana.com — Pakistan's Largest Real Estate Platform</h3>
+        <p>
+          Led an SEO content strategy across one of Pakistan's most competitive digital verticals. 
+          Produced high-volume, keyword-optimised blogs, landing pages, and press releases. Ran keyword 
+          research and competitor audits using Ahrefs and SEMrush to continuously improve organic rankings, 
+          CTR, and session depth.
+        </p>
+        <div class="case-results">
+          <div class="result-item">
+            <span class="result-num">1M+</span>
+            <span class="result-desc">Website Visits via SEO</span>
+          </div>
+          <div class="result-item">
+            <span class="result-num">2 yrs</span>
+            <span class="result-desc">Sustained Growth</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-year">2022 – 2024</div>
+    </div>
+
+    <div class="case-card">
+      <div>
+        <div class="case-tag">HEALTH-TECH · STARTUP · FULL-FUNNEL</div>
+        <h3>eShaafi — Health-Tech Startup</h3>
+        <p>
+          Currently building the entire marketing infrastructure from scratch for a fast-growing health-tech 
+          platform — KPI dashboards, content workflows, attribution models, and brand positioning. Leading 
+          cross-functional alignment across design, content, and product teams.
+        </p>
+        <div class="case-results">
+          <div class="result-item">
+            <span class="result-num">0→1</span>
+            <span class="result-desc">Marketing Infra Built</span>
+          </div>
+          <div class="result-item">
+            <span class="result-num">Full-Funnel</span>
+            <span class="result-desc">Strategy Ownership</span>
+          </div>
+        </div>
+      </div>
+      <div class="case-year">2026 – Present</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <div class="section-title">What I Bring.</div>
+  <div class="skills-grid">
+    <div class="skill-pill"><span class="skill-dot"></span>Digital Marketing Strategy</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Social Media Growth</div>
+    <div class="skill-pill"><span class="skill-dot"></span>SEO & Content Strategy</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Short-Form Video & Reels</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Copywriting & Storytelling</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Performance Analytics</div>
+    <div class="skill-pill"><span class="skill-dot"></span>A/B Testing</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Community Building</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Ahrefs & SEMrush</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Meta Ads & Paid Social</div>
+    <div class="skill-pill"><span class="skill-dot"></span>KPI Dashboards</div>
+    <div class="skill-pill"><span class="skill-dot"></span>Cross-Functional Leadership</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Timeline</div>
+  <div class="section-title">Experience.</div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-period">Jan 2026 – Present</div>
+      <div class="timeline-role">Marketing Lead</div>
+      <div class="timeline-company">eShaafi — Health-Tech Platform · Islamabad</div>
+      <ul class="timeline-bullets">
+        <li>Own the full digital marketing roadmap: brand positioning, content, organic/paid campaigns, and reporting.</li>
+        <li>Building marketing infrastructure from scratch — KPI dashboards, workflows, and attribution models.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Apr 2024 – Dec 2025</div>
+      <div class="timeline-role">Social Media & Digital Marketing Lead</div>
+      <div class="timeline-company">Health & Population Dept, Govt of Punjab · Lahore</div>
+      <ul class="timeline-bullets">
+        <li>100M+ organic Meta views, 30M+ TikTok views, 150K+ followers grown in 12 months.</li>
+        <li>20× engagement increase and 300% improvement in audience retention via sustained A/B testing.</li>
+        <li>Delivered weekly performance reports to senior government leadership.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Mar 2022 – Apr 2024</div>
+      <div class="timeline-role">Digital Marketing & SEO Content Strategist</div>
+      <div class="timeline-company">Graana.com — Pakistan's Largest Real Estate Platform · Islamabad</div>
+      <ul class="timeline-bullets">
+        <li>Generated 1M+ website visits through SEO-optimised content across competitive real estate verticals.</li>
+        <li>Ran keyword research and content audits using Ahrefs and SEMrush.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-period">Nov 2021 – Mar 2022</div>
+      <div class="timeline-role">Digital Marketing Executive & Copywriter</div>
+      <div class="timeline-company">Hashi Group of Companies · DHA Islamabad</div>
+      <ul class="timeline-bullets">
+        <li>Managed social content and PR copy for integrated campaigns across multiple business verticals.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact" style="padding-top: 5rem; padding-bottom: 6rem;">
+  <div class="contact-section">
+    <h2>Let's Work Together.</h2>
+    <p>Available for remote roles in Digital Marketing, Content Strategy, and Social Media Growth — worldwide.</p>
+    <div class="contact-links">
+      <a href="mailto:dr.zaib2017@gmail.com" class="btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg>
+        dr.zaib2017@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/jahan-zaib-/" target="_blank" class="btn-secondary">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+      <a href="tel:+923008767793" class="btn-secondary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.9a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +92 300 876 7793
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Muhammad JahanZaib · Digital Marketing Manager · Open to Remote Globally
+</footer>
+
+</body>
+</html>
